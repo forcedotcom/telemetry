@@ -47,7 +47,7 @@
     "applicationinsights": "^2.9.8",
     "got": "^11",
     "o11y_schema": "^260.65.0",
-    "proxy-agent": "^6.5.0"
+    "proxy-agent": "^8.0.3"
   },
   "devDependencies": {
     "@salesforce/dev-scripts": "^15.0.1",
