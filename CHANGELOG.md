@@ -1,3 +1,12 @@
+## [7.1.26](https://github.com/forcedotcom/telemetry/compare/7.1.25...7.1.26) (2026-12-01)
+
+
+### Bug Fixes
+
+* bump proxy-agent to v8 ([902fc06](https://github.com/forcedotcom/telemetry/commit/902fc066697e785e320fe441c5cf367ba2f8eac5))
+
+
+
 ## [7.1.25](https://github.com/forcedotcom/telemetry/compare/7.1.24...7.1.25) (2026-11-28)
 
 
