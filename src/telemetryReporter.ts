@@ -19,7 +19,7 @@ import { AsyncCreatable, env } from '@salesforce/kit';
 
 import type { BatchingOptions } from '@salesforce/o11y-reporter';
 import got from 'got';
-import { ProxyAgent } from 'proxy-agent';
+
 import { AppInsights, TelemetryClient } from './appInsights';
 import { isEnabled } from './enabledCheck';
 import { O11yReporter } from './o11yReporter';
@@ -160,7 +160,7 @@ export class TelemetryReporter extends AsyncCreatable<TelemetryOptions> {
     try {
       const resp = await got.get(AppInsights.APP_INSIGHTS_SERVER, {
         throwHttpErrors: false,
-        agent: { https: new ProxyAgent() },
+        agent: { https: new (await import('proxy-agent')).ProxyAgent() },
         retry: {
           methods: ['GET'],
           errorCodes: ['ECONNRESET', 'EADDRINUSE', 'ECONNREFUSED', 'EPIPE'],
