@@ -1,3 +1,12 @@
+## [7.1.28](https://github.com/forcedotcom/telemetry/compare/7.1.27...7.1.28) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** bump websocket-driver from 0.7.5 to 0.8.3 ([fd8d8e4](https://github.com/forcedotcom/telemetry/commit/fd8d8e4441f53e69282a33dc3d2ed9bf1c846bb1))
+
+
+
 ## [7.1.27](https://github.com/forcedotcom/telemetry/compare/7.1.26...7.1.27) (2026-12-02)
 
 
