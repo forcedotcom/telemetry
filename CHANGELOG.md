@@ -1,3 +1,12 @@
+## [7.1.27](https://github.com/forcedotcom/telemetry/compare/7.1.26...7.1.27) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([00102d5](https://github.com/forcedotcom/telemetry/commit/00102d52bed5c90bcecbdbe138bd0b0a536639b0))
+
+
+
 ## [7.1.26](https://github.com/forcedotcom/telemetry/compare/7.1.25...7.1.26) (2026-12-01)
 
 
