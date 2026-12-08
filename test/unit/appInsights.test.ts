@@ -42,6 +42,77 @@ describe('AppInsights', () => {
     expect(reporterKey).to.equal(key);
   });
 
+  describe('autoCollect', () => {
+    const optInFlags = [
+      'enableAutoCollectPerformance',
+      'enableAutoCollectExtendedMetrics',
+      'enableAutoCollectPreAggregatedMetrics',
+      'enableAutoCollectHeartbeat',
+      'enableAutoCollectRequests',
+      'enableAutoCollectDependencies',
+      'enableAutoCollectConsole',
+      'enableAutoCollectExternalLoggers',
+    ] as const;
+    const collectorFlags = ['enableAutoCollectExceptions', ...optInFlags] as const;
+
+    it('should enable exceptions and disable every other auto-collector by default', async () => {
+      const reporter = await AppInsights.create({ project, key });
+      const config = reporter.appInsightsClient.config;
+      expect(config.enableAutoCollectExceptions).to.equal(true);
+      optInFlags.forEach((flag) => expect(config[flag], flag).to.equal(false));
+    });
+
+    it('should keep the defaults after start()', async () => {
+      const reporter = await AppInsights.create({ project, key });
+      reporter.start();
+      try {
+        const config = reporter.appInsightsClient.config;
+        expect(config.enableAutoCollectExceptions).to.equal(true);
+        optInFlags.forEach((flag) => expect(config[flag], flag).to.equal(false));
+      } finally {
+        reporter.stop();
+      }
+    });
+
+    it('should allow exceptions to be turned off', async () => {
+      const reporter = await AppInsights.create({ project, key, autoCollect: { exceptions: false } });
+      expect(reporter.appInsightsClient.config.enableAutoCollectExceptions).to.equal(false);
+    });
+
+    it('should enable only the collectors that are opted in', async () => {
+      const reporter = await AppInsights.create({
+        project,
+        key,
+        autoCollect: { performance: true },
+      });
+      const config = reporter.appInsightsClient.config;
+      expect(config.enableAutoCollectExceptions).to.equal(true);
+      expect(config.enableAutoCollectPerformance).to.equal(true);
+      expect(config.enableAutoCollectHeartbeat).to.equal(false);
+      expect(config.enableAutoCollectDependencies).to.equal(false);
+    });
+
+    it('should enable every collector when all are opted in', async () => {
+      const reporter = await AppInsights.create({
+        project,
+        key,
+        autoCollect: {
+          exceptions: true,
+          performance: true,
+          extendedMetrics: true,
+          preAggregatedMetrics: true,
+          heartbeat: true,
+          requests: true,
+          dependencies: true,
+          console: true,
+          externalLoggers: true,
+        },
+      });
+      const config = reporter.appInsightsClient.config;
+      collectorFlags.forEach((flag) => expect(config[flag], flag).to.equal(true));
+    });
+  });
+
   it('should build base properties', async () => {
     const options = { project, key };
     const reporter = await AppInsights.create(options);
