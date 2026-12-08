@@ -1,3 +1,21 @@
+# [8.0.0](https://github.com/forcedotcom/telemetry/compare/7.1.28...8.0.0) (2026-12-08)
+
+
+* feat!: make App Insights auto-collectors opt-in ([0a9330e](https://github.com/forcedotcom/telemetry/commit/0a9330e02dd70095050f4e98c8d29a1237f6adf2))
+
+
+### BREAKING CHANGES
+
+* App Insights auto-collection of performance counters,
+extended and pre-aggregated metrics, heartbeat, requests, dependencies,
+console and external loggers is now off by default. Pass
+`autoCollect: { <collector>: true }` to TelemetryReporter.create() to
+turn a collector back on.
+
+@W-25126621@
+
+
+
 ## [7.1.28](https://github.com/forcedotcom/telemetry/compare/7.1.27...7.1.28) (2026-12-02)
 
 
