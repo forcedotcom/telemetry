@@ -133,6 +133,7 @@ export class AppInsights extends BaseReporter {
     this.appInsightsClient = appInsights.defaultClient;
     this.appInsightsClient.commonProperties = this.buildAppInsightsCommonProperties();
     this.appInsightsClient.context.tags = this.buildContextTags();
+    this.applyAutoCollectConfig();
 
     if (isAsimovKey(this.options.key)) {
       this.appInsightsClient.config.endpointUrl = AppInsights.ASIMOV_ENDPOINT;
@@ -143,6 +144,25 @@ export class AppInsights extends BaseReporter {
     if (this.options.sessionId) {
       this.appInsightsClient.context.tags['ai.session.id'] = this.options.sessionId;
     }
+  }
+
+  /**
+   * Sets every auto-collector flag explicitly so the SDK's start() never falls back to its own
+   * defaults (most of which are true). Exceptions stay on by default. Every other collector stays
+   * off unless opted in via options.autoCollect.
+   */
+  private applyAutoCollectConfig(): void {
+    const autoCollect = this.options.autoCollect ?? {};
+    const config = this.appInsightsClient.config;
+    config.enableAutoCollectExceptions = autoCollect.exceptions ?? true;
+    config.enableAutoCollectPerformance = autoCollect.performance ?? false;
+    config.enableAutoCollectExtendedMetrics = autoCollect.extendedMetrics ?? false;
+    config.enableAutoCollectPreAggregatedMetrics = autoCollect.preAggregatedMetrics ?? false;
+    config.enableAutoCollectHeartbeat = autoCollect.heartbeat ?? false;
+    config.enableAutoCollectRequests = autoCollect.requests ?? false;
+    config.enableAutoCollectDependencies = autoCollect.dependencies ?? false;
+    config.enableAutoCollectConsole = autoCollect.console ?? false;
+    config.enableAutoCollectExternalLoggers = autoCollect.externalLoggers ?? false;
   }
 
   /**

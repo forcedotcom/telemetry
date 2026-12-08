@@ -18,5 +18,12 @@ import { TelemetryReporter } from './telemetryReporter';
 export * from './telemetryReporter';
 export { isEnabled } from './enabledCheck';
 export default TelemetryReporter;
-export type { Attributes, O11ySchema, O11yBatchingConfig, PdpEvent, TelemetryOptions } from './types';
+export type {
+  Attributes,
+  AutoCollectOptions,
+  O11ySchema,
+  O11yBatchingConfig,
+  PdpEvent,
+  TelemetryOptions,
+} from './types';
 export type { FalconUploadOptions } from '@salesforce/o11y-reporter';

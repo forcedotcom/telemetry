@@ -115,6 +115,39 @@ export type O11yBatchingConfig = {
   enableBeforeExitHook?: boolean;
 };
 
+/**
+ * Application Insights auto-collectors. These are armed by `TelemetryReporter.start()`.
+ *
+ * `exceptions` is ON by default so crashes in long-running processes are still captured. Every other
+ * collector is OFF unless set to true here. The underlying applicationinsights SDK defaults most of
+ * them to ON, which makes long-running processes (servers, MCP servers, language servers) emit
+ * telemetry nobody asked for: perf counters every 60s, a heartbeat every 15 minutes, and every
+ * outbound HTTP call (including customer hostnames).
+ *
+ * Explicit sends (sendTelemetryEvent, sendTelemetryException, sendTelemetryTrace, sendTelemetryMetric)
+ * are not affected.
+ */
+export type AutoCollectOptions = {
+  /** Uncaught exceptions and unhandled rejections (AppExceptions). Default: true. */
+  exceptions?: boolean;
+  /** CPU, memory and request-rate perf counters on a 60s timer (AppPerformanceCounters). */
+  performance?: boolean;
+  /** Native GC, event loop and heap metrics (AppMetrics). Also requires applicationinsights-native-metrics. */
+  extendedMetrics?: boolean;
+  /** Pre-aggregated standard metrics (AppMetrics). */
+  preAggregatedMetrics?: boolean;
+  /** Heartbeat on a 15 minute timer (AppMetrics, name HeartbeatState). */
+  heartbeat?: boolean;
+  /** Incoming HTTP requests (AppRequests). */
+  requests?: boolean;
+  /** Outgoing HTTP and other dependency calls (AppDependencies). */
+  dependencies?: boolean;
+  /** console.log, console.warn and console.error output (AppTraces). */
+  console?: boolean;
+  /** Third-party loggers such as bunyan and winston (AppTraces). */
+  externalLoggers?: boolean;
+};
+
 export type TelemetryOptions = {
   project: string;
   key: string;
@@ -148,6 +181,11 @@ export type TelemetryOptions = {
   dynamicO11yUploadEndpoint?: string;
   enableO11y?: boolean;
   enableAppInsights?: boolean;
+  /**
+   * Application Insights auto-collectors armed by start(). Only exceptions is on by default.
+   * See AutoCollectOptions.
+   */
+  autoCollect?: AutoCollectOptions;
   // O11y-specific options
   extensionName?: string; // For O11yReporter, defaults to project if not provided
   /**

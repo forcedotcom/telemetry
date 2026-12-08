@@ -20,6 +20,31 @@ reporter.start();
 reporter.sendTelemetryEvent('event-name', { foo: 'bar', executionTime: 0.5912 });
 ```
 
+#### Application Insights auto-collection
+
+`start()` arms the Application Insights SDK's auto-collectors. Uncaught exception collection is **on** by default. Every other collector is **off** unless you opt in with `autoCollect`. The SDK's own defaults turn most of them on, which made long-running processes send perf counters every 60 seconds, a heartbeat every 15 minutes, and every outbound HTTP call. Explicit sends (`sendTelemetryEvent`, `sendTelemetryException`, and so on) are not affected.
+
+```javascript
+const reporter = await TelemetryReporter.create({
+  project: 'my-project-name',
+  key: 'my-instrumentation-key',
+  autoCollect: { performance: true }, // uncaught exceptions (default) plus perf counters
+});
+reporter.start();
+```
+
+| `autoCollect` key      | What it collects                               | App Insights table     | Default |
+| ---------------------- | ---------------------------------------------- | ---------------------- | ------- |
+| `exceptions`           | Uncaught exceptions and unhandled rejections   | AppExceptions          | on      |
+| `performance`          | CPU, memory, request rate (60s timer)          | AppPerformanceCounters | off     |
+| `extendedMetrics`      | Native GC, event loop, heap metrics            | AppMetrics             | off     |
+| `preAggregatedMetrics` | Pre-aggregated standard metrics                | AppMetrics             | off     |
+| `heartbeat`            | Heartbeat (15 minute timer)                    | AppMetrics             | off     |
+| `requests`             | Incoming HTTP requests                         | AppRequests            | off     |
+| `dependencies`         | Outgoing HTTP and other dependency calls       | AppDependencies        | off     |
+| `console`              | `console.log`, `console.warn`, `console.error` | AppTraces              | off     |
+| `externalLoggers`      | bunyan, winston and similar loggers            | AppTraces              | off     |
+
 By default, some common properties are hidden for GDPR. This is to protect client side tools that send telemetry. If the owner of the long running process controls the machines too, you can redefine the GDPR sensitive fields.
 
 ```javascript
