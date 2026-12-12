@@ -1,3 +1,12 @@
+## [8.0.1](https://github.com/forcedotcom/telemetry/compare/8.0.0...8.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump @salesforce/core from 9.6.0 to 9.6.6 ([f24f4ef](https://github.com/forcedotcom/telemetry/commit/f24f4eff78b83685c1f8a491d738b8cde6af3218))
+
+
+
 # [8.0.0](https://github.com/forcedotcom/telemetry/compare/7.1.28...8.0.0) (2026-12-08)
 
 
