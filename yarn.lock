@@ -994,10 +994,10 @@
   resolved "https://registry.yarnpkg.com/@protobufjs/utf8/-/utf8-1.1.1.tgz#eaee5900122c110a3dbcb728c0597014a2621774"
   integrity sha512-oOAWABowe8EAbMyWKM0tYDKi8Yaox52D+HWZhAIJqQXbqe0xI/GV7FhLWqlEKreMkfDjshR5FKgi3mnle0h6Eg==
 
-"@salesforce/core@^9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@salesforce/core/-/core-9.6.0.tgz#7b5427beb5693c5555dbbdd900df332db9f94bd5"
-  integrity sha512-zaKpx/G5ECPPTAD/V9qHsYEXA7Q74KmuUHUyKNMDZts5L6j4SwcJOIjSkOSQQNstQQt0sbaVuY8vEUne+xYjKw==
+"@salesforce/core@^9.6.6":
+  version "9.6.6"
+  resolved "https://registry.yarnpkg.com/@salesforce/core/-/core-9.6.6.tgz#9e5f81f1289af9ac061b131f8583aceaa30b3072"
+  integrity sha512-sK9cyoiWzAujCZN95EbUmTvNW05cZW6HeOJA+BNUx5J5ilnD8e9AM/LeTiApepcg0PmL7KAzMfHMYGgijsnBYQ==
   dependencies:
     "@jsforce/jsforce-node" "^3.12.0"
     "@salesforce/kit" "^4.0.0"
