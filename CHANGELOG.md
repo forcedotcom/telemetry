@@ -1,3 +1,12 @@
+## [8.0.2](https://github.com/forcedotcom/telemetry/compare/8.0.1...8.0.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump @salesforce/kit from 4.0.10 to 4.0.12 ([dbbc854](https://github.com/forcedotcom/telemetry/commit/dbbc85427387a7c614555d7a3b2daa14fb11c06c))
+
+
+
 ## [8.0.1](https://github.com/forcedotcom/telemetry/compare/8.0.0...8.0.1) (2026-12-12)
 
 
