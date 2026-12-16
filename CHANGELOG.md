@@ -1,3 +1,12 @@
+## [8.0.3](https://github.com/forcedotcom/telemetry/compare/8.0.2...8.0.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** bump semver from 5.7.2 to 5.7.3 ([df2dee1](https://github.com/forcedotcom/telemetry/commit/df2dee17d5e9227ed3809687009dfa74f2ad718c))
+
+
+
 ## [8.0.2](https://github.com/forcedotcom/telemetry/compare/8.0.1...8.0.2) (2026-12-12)
 
 
