@@ -1,3 +1,12 @@
+## [8.0.5](https://github.com/forcedotcom/telemetry/compare/8.0.4...8.0.5) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** bump http-cache-semantics from 4.2.0 to 4.3.0 ([65d367a](https://github.com/forcedotcom/telemetry/commit/65d367a708a51fbdde200417c775c8b071b84022))
+
+
+
 ## [8.0.4](https://github.com/forcedotcom/telemetry/compare/8.0.3...8.0.4) (2026-12-19)
 
 
